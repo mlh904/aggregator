@@ -1,0 +1,32 @@
+[
+  {
+    "name": "易搜",
+    "url": "http://39.96.215.72:62666/",
+    "note": "自建网盘资源搜索，聚合夸克、百度、阿里、UC、迅雷、移动、天翼、115 等"
+  },
+  {
+    "name": "123资源网",
+    "url": "https://www.123panfx.com/",
+    "note": "123云盘资源分享社区"
+  },
+  {
+    "name": "金山文档",
+    "url": "https://www.kdocs.cn/l/cpgviKFaTZF3?R=L1MvNA==",
+    "note": "文档，需登录后查看"
+  },
+  {
+    "name": "影盘社",
+    "url": "https://www.yingpanshe.com/",
+    "note": "夸克网盘资源为主，也聚合百度、阿里、迅雷、UC"
+  },
+  {
+    "name": "盘搜",
+    "url": "http://188.239.22.191:54312",
+    "note": "影视收录站，搜片名找版本，移动云盘分享（链接后台生成）"
+  },
+  {
+    "name": "INME",
+    "url": "https://inme.anivixe.com/",
+    "note": "动漫/影视站，站内片库有夸克、百度网盘链接（移动云盘已失效）"
+  }
+]

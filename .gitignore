@@ -1,0 +1,22 @@
+# 密钥与本地配置 —— 绝不提交
+tmdb_key.txt
+*.key
+.env
+.env.*
+
+# cookie 会话文件
+yisou_cookie.txt
+*cookie*.txt
+
+# 备份文件
+*.bak.*
+*.bak
+*.orig
+
+# 运行时产物
+__pycache__/
+*.pyc
+*.pyo
+server.log
+*.log
+nohup.out
