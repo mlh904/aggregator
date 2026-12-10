@@ -20,3 +20,8 @@ __pycache__/
 server.log
 *.log
 nohup.out
+
+# 运行时缓存与日志
+inme_index.json
+server.out
+*.bak_*
