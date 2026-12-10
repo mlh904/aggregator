@@ -431,6 +431,8 @@ _pansou_share_inflight = {}  # package_id -> {"event": threading.Event, "result"
 _pansou_share_lock = threading.Lock()
 _inme_index = {"built_at": 0, "items": [], "building": False}
 _inme_lock = threading.Lock()
+_inme_fresh_links = {}   # slug -> (links, ts)：搜索命中时实时重取的详情页链接，10 分钟缓存
+_inme_fresh_lock = threading.Lock()
 
 
 def _fmt_size(n):
@@ -738,9 +740,31 @@ def search_inme(keyword):
     out = []
     with _inme_lock:
         items = list(_inme_index["items"])
+
+    def _fresh_links(it):
+        """命中条目实时重取详情页链接：分享链接会被站方更换，
+        12 小时目录缓存里的旧链接可能已失效。10 分钟缓存 + 失败回退索引值。"""
+        slug = it["slug"]
+        now = time.time()
+        with _inme_fresh_lock:
+            hit = _inme_fresh_links.get(slug)
+            if hit and now - hit[1] < 600:
+                return hit[0]
+        try:
+            parsed = _inme_parse_media(slug, _inme_fetch(INME + "/media/" + urllib.parse.quote(slug) + "/"))
+            links = parsed["links"] or it["links"]
+        except Exception as e:
+            print("[inme] 实时刷新 %s 失败，回退索引: %s" % (slug, e), flush=True)
+            links = it["links"]
+        with _inme_fresh_lock:
+            _inme_fresh_links[slug] = (links, now)
+            if len(_inme_fresh_links) > 100:
+                _inme_fresh_links.clear()
+        return links
+
     for it in items:
         if kw in it["title"].casefold() or kw in it["slug"].casefold():
-            links = [l for l in (it["links"] or []) if l.get("pan") == "移动"]
+            links = [l for l in _fresh_links(it) if l.get("pan") == "移动"]
             desc = "INME 收录 · 移动云盘" if links else "INME 收录 · 暂无移动云盘链接"
             out.append({
                 "title": it["title"] + (" (%s)" % it["year"] if it["year"] else ""),
